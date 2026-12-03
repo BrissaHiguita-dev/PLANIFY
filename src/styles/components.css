@@ -1,0 +1,180 @@
+.welcome-card { background:linear-gradient(115deg,#EEE7FF,#FCEAF0); border-radius:24px; padding:34px; display:flex; align-items:center; justify-content:space-between; overflow:hidden; min-height:220px; }
+.welcome-date { color:#81779B; font-size:13px; text-transform:capitalize; }
+.welcome-card h1 { font-size:32px; margin:12px 0 5px; }
+.welcome-card h2 { margin:0 0 10px; font-size:20px; color:#7662B0; }
+.welcome-card p { max-width:540px; color:#777386; line-height:1.6; margin:0; }
+.welcome-decoration { display:flex; gap:14px; font-size:42px; transform:rotate(-8deg); padding:25px; }
+.section-heading { margin:30px 0 16px; }
+.section-heading h2 { margin:0 0 5px; font-size:19px; }
+.section-heading p { margin:0; color:var(--muted); font-size:14px; }
+.quick-access-grid, .stats-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.quick-card, .panel, .stat-card, .task-card, .calendar-panel { background:white; border:1px solid var(--border); border-radius:18px; padding:20px; box-shadow:var(--shadow); }
+.quick-card { text-align:left; border:1px solid var(--border); transition:.2s; }
+.quick-card:hover { transform:translateY(-3px); border-color:#D8CCFF; }
+.quick-card span { font-size:25px; }
+.quick-card h3 { margin:12px 0 5px; font-size:15px; }
+.quick-card p { margin:0; color:var(--muted); font-size:13px; }
+.page-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:22px; }
+.page-heading h1 { margin:0 0 6px; font-size:25px; }
+.page-heading p { margin:0; color:var(--muted); font-size:14px; }
+.primary-button, .secondary-button { border:0; border-radius:11px; padding:11px 16px; font-weight:700; }
+.primary-button { color:white; background:var(--primary); }
+.primary-button:hover { background:#9273EE; }
+.secondary-button { color:#7565A8; background:#F2EDFF; }
+.form-row { display:flex; gap:10px; flex-wrap:wrap; }
+.form-control { border:1px solid var(--border); border-radius:10px; padding:11px 12px; background:white; color:var(--text); min-width:0; }
+.task-list { display:grid; gap:10px; margin-top:18px; }
+.task-item { display:flex; align-items:center; gap:12px; padding:14px; border:1px solid var(--border); border-radius:13px; background:white; }
+.task-item.done .task-title { text-decoration:line-through; color:var(--muted); }
+.task-title { flex:1; font-weight:600; }
+.task-meta { color:var(--muted); font-size:12px; }
+.delete-button { border:0; background:#FFF0F1; color:#D77988; border-radius:9px; padding:8px 10px; }
+.empty-state { text-align:center; padding:35px 15px; color:var(--muted); }
+.stats-grid { margin:20px 0; }
+.stat-card small { color:var(--muted); }
+.stat-card strong { display:block; font-size:27px; margin-top:9px; }
+.calendar-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.calendar-toolbar h2 { margin:0; font-size:19px; text-transform:capitalize; }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px; }
+.calendar-weekday { text-align:center; color:var(--muted); font-size:12px; font-weight:700; padding:8px 0; }
+.calendar-day { min-height:90px; border:1px solid var(--border); border-radius:12px; background:white; padding:9px; text-align:left; color:var(--text); }
+.calendar-day.muted { background:#FAF9FC; color:#C2BECC; }
+.calendar-day.today { border:2px solid var(--primary); }
+.calendar-day.selected { background:#F2EDFF; border-color:var(--primary); }
+.calendar-day .day-number { font-weight:700; }
+.calendar-day .day-dots { display:flex; gap:3px; margin-top:8px; flex-wrap:wrap; }
+.day-dot { width:7px; height:7px; border-radius:50%; background:var(--pink); }
+.calendar-events { margin-top:20px; }
+.calendar-events h3 { margin:0 0 12px; }
+.loading-container, .error-container { padding:35px; text-align:center; color:var(--muted); background:white; border-radius:16px; }
+.error-container h2 { color:var(--text); }
+@media(max-width:900px) { .quick-access-grid,.stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) {
+ .welcome-card { padding:24px; min-height:0; }
+ .welcome-card h1 { font-size:26px; }
+ .welcome-decoration { font-size:25px; padding:5px; }
+ .quick-access-grid,.stats-grid { grid-template-columns:1fr 1fr; gap:10px; }
+ .quick-card,.stat-card { padding:14px; }
+ .calendar-day { min-height:62px; padding:6px; font-size:12px; }
+ .calendar-grid { gap:4px; }
+ .page-heading { align-items:flex-start; flex-direction:column; }
+}
+
+
+
+/* ==========================================
+   FORMULARIO DE TAREAS
+========================================== */
+
+/* Organizar verticalmente los campos del formulario */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+/* Estilos de las etiquetas */
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Efecto visual al seleccionar un campo */
+.form-control:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+}
+
+/* Ajustar el área de descripción */
+textarea.form-control {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* ==========================================
+   TARJETAS DE TAREAS
+========================================== */
+
+/* Alinear los elementos de cada tarjeta */
+.task-card {
+  align-items: flex-start;
+}
+
+/* Organizar la información de la tarea */
+.task-information {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Estilo del nombre de la tarea */
+.task-information .task-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+/* Estilo de la descripción */
+.task-description {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Organizar fecha y estado */
+.task-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Alinear el icono con la fecha */
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Estilo general de las etiquetas de estado */
+.task-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Color para tareas pendientes */
+.status-pending {
+  color: #9273D5;
+  background: #F2EDFF;
+}
+
+/* Color para tareas completadas */
+.status-completed {
+  color: #278B69;
+  background: #E4F8EF;
+}
+
+/* Color para tareas vencidas */
+.status-overdue {
+  color: #C65C6A;
+  background: #FFE9EC;
+}
+
+/* Apariencia de las tareas completadas */
+.task-item.done .task-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Personalizar la casilla de verificación */
+.task-checkbox {
+  margin-top: 4px;
+  accent-color: var(--primary);
+}
